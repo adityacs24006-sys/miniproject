@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        .container {
+            width: 420px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: none;
+            height: 60px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row div {
+            flex: 1;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancel {
+            background: #dc3545;
+            color: white;
+        }
+
+        .save {
+            background: #28a745;
+            color: white;
+        }
+
+        .cancel:hover {
+            background: #c82333;
+        }
+
+        .save:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<form action="index.html" method="GET"></form>
+<body>
+
+<div class="container">
+    <h2>New Booking</h2>
+
+    <form id="bookingForm">
+
+        <label>Guest</label>
+        <input type="text" value="cdg aad" required>
+
+        <label>Room</label>
+        <select required>
+            <option>101 — Standard (₹3,500/night)</option>
+            <option>102 — Deluxe (₹5,000/night)</option>
+        </select>
+
+        <div class="row">
+            <div>
+                <label>Check-in Date</label>
+                <input type="date" value="2026-03-28" required>
+            </div>
+
+            <div>
+                <label>Check-out Date</label>
+                <input type="date" value="2026-03-29" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>Adults</label>
+                <input type="number" value="1" min="1">
+            </div>
+
+            <div>
+                <label>Children</label>
+                <input type="number" value="0" min="0">
+            </div>
+        </div>
+
+        <label>Status</label>
+        <select>
+            <option>Confirmed</option>
+            <option selected>Cancelled</option>
+            <option>Pending</option>
+        </select>
+
+        <label>Special Requests</label>
+        <textarea>g</textarea>
+
+        <div class="buttons">
+            <button type="reset" class="btn cancel">Cancel</button>
+            <button type="submit" class="btn save">💾 Save Booking</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const booking = {
+        guest: document.querySelector("input[type='text']").value,
+        room: document.querySelector("select").value,
+        checkin: document.querySelectorAll("input[type='date']")[0].value,
+        checkout: document.querySelectorAll("input[type='date']")[1].value
+    };
+
+    // Save in browser storage
+    localStorage.setItem("newBooking", JSON.stringify(booking));
+
+    // Redirect to index
+    window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>
