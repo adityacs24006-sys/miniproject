@@ -1,0 +1,3 @@
+pip install flask flask-cors psycopg2-binary
+
+py app.py
